@@ -116,6 +116,16 @@ export default async function HomePage() {
 
           <Reveal className="hero-portrait">
             <div aria-hidden="true" className="hero-portrait-grid" />
+            <div aria-hidden="true" className="hero-graphic">
+              <span className="hero-graphic-orbit" />
+              <span className="hero-graphic-orbit hero-graphic-orbit-inner" />
+              <span className="hero-graphic-node hero-graphic-node-code">
+                <CodeXml size={19} />
+              </span>
+              <span className="hero-graphic-node hero-graphic-node-data">
+                <Database size={18} />
+              </span>
+            </div>
             <ProfileImage
               alt="Rajnish Raj, Full Stack Software Engineer"
               src={profile.image}
