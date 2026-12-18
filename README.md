@@ -197,13 +197,15 @@ limits](https://vercel.com/docs/plans/hobby).
    and npm workspace lockfile. Note the production domain, but wait to deploy
    until the API URL and production environment variables are configured.
 2. Create a Neon Free project and database. Choose a nearby region if offered
-   and copy its pooled PostgreSQL connection string. Keep this URL private.
+   and copy its pooled and direct PostgreSQL connection strings. Keep both URLs
+   private.
 3. Create a Render Blueprint from the repository root using `render.yaml`.
-   Select the free plan and enter the Neon connection string for `DATABASE_URL`.
-   Set `CORS_ORIGIN` to the exact Vercel production origin, with no path or
-   trailing slash. The Blueprint generates `JWT_SECRET`; `DATABASE_SSL=true`
-   enables TLS to Neon. The build compiles the API and runs migrations because
-   Render Free does not provide a pre-deploy command.
+   Select the free plan and enter the pooled URL for `DATABASE_URL` and direct
+   URL for `DATABASE_URL_UNPOOLED`. The API uses the pooled URL; migrations use
+   the direct URL. Set `CORS_ORIGIN` to the exact Vercel production origin,
+   with no path or trailing slash. The Blueprint generates `JWT_SECRET`;
+   `DATABASE_SSL=true` enables TLS to Neon. The build compiles the API and runs
+   migrations because Render Free does not provide a pre-deploy command.
 4. In Vercel's **Production** environment, configure:
    - `API_BASE_URL` — the Render service URL ending in `/api/v1`, for example
      `https://<render-service>.onrender.com/api/v1`.
@@ -216,17 +218,17 @@ limits](https://vercel.com/docs/plans/hobby).
    API runs on Render. Server-rendered public content uses `API_BASE_URL`
    directly. The API trusts one Render proxy hop in production so its
    per-client rate limits see the real client address.
-5. Deploy the Render API. On your local machine, temporarily set the Neon URL,
-   `DATABASE_SSL=true`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in the ignored root
-   `.env` file. Run the following once to seed content and provision the admin
-   account:
+5. Deploy the Render API. On your local machine, temporarily set the pooled and
+   direct Neon URLs, `DATABASE_SSL=true`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in
+   the ignored root `.env` file. Run the following once to seed content and
+   provision the admin account:
 
    ```sh
    npm run db:seed --workspace=@portfolio/api
    npm run admin:create --workspace=@portfolio/api
    ```
 
-   Then remove the production database URL and admin credentials from `.env`,
+   Then remove the production database URLs and admin credentials from `.env`,
    restoring your local development values. Never commit `.env`. Add optional
    `RESEND_API_KEY`, `CONTACT_NOTIFICATION_EMAIL`, and `RESEND_FROM_EMAIL`
    values to Render only if notifications are needed; contact persistence
