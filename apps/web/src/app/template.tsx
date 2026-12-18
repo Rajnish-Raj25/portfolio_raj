@@ -8,9 +8,9 @@ export default function PageTemplate({ children }: { children: ReactNode }) {
 
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 7 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: reduceMotion ? 0 : 0.28, ease: "easeOut" }}
+      transition={{ duration: reduceMotion ? 0 : 0.38, ease: "easeOut" }}
     >
       {children}
     </motion.div>
