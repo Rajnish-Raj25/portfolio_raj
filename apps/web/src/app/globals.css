@@ -280,12 +280,12 @@ button {
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: 740px;
+  min-height: 0;
   grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
   align-items: center;
   gap: 48px;
-  padding-top: 66px;
-  padding-bottom: 96px;
+  padding-top: 46px;
+  padding-bottom: 56px;
 }
 
 .hero::before {
@@ -370,7 +370,7 @@ button {
 
 .hero-copy {
   max-width: 565px;
-  margin: 25px 0 0;
+  margin: 20px 0 0;
   color: #b9bfce;
   font-size: 19px;
   line-height: 1.75;
@@ -380,7 +380,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 31px;
+  margin-top: 26px;
 }
 
 .button-primary,
@@ -447,7 +447,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
-  margin-top: 31px;
+  margin-top: 26px;
 }
 
 .hero-socials a {
@@ -477,7 +477,7 @@ button {
 .hero-portrait {
   position: relative;
   display: grid;
-  min-height: 520px;
+  min-height: 450px;
   place-items: center;
   isolation: isolate;
 }
@@ -605,7 +605,7 @@ button {
 .profile-image-frame {
   position: relative;
   z-index: 1;
-  width: min(100%, 400px);
+  width: min(100%, 360px);
   aspect-ratio: 0.88;
   overflow: hidden;
   border: 1px solid rgb(161 139 255 / 38%);
@@ -2331,15 +2331,19 @@ button {
   }
 
   .hero {
-    min-height: initial;
+    min-height: 0;
     grid-template-columns: 1fr;
-    gap: 20px;
-    padding-top: 76px;
-    padding-bottom: 70px;
+    gap: 16px;
+    padding-top: 52px;
+    padding-bottom: 52px;
   }
 
   .hero-portrait {
-    min-height: 520px;
+    min-height: 430px;
+  }
+
+  .hero-portrait .profile-image-frame {
+    width: min(100%, 340px);
   }
 
   .skill-grid,
@@ -2365,7 +2369,8 @@ button {
 
   .hero {
     gap: 14px;
-    padding-top: 62px;
+    padding-top: 44px;
+    padding-bottom: 44px;
   }
 
   .admin-dashboard-header,
@@ -2396,7 +2401,7 @@ button {
   }
 
   .hero-portrait {
-    min-height: 430px;
+    min-height: 365px;
   }
 
   .hero-actions {
