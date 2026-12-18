@@ -98,6 +98,47 @@ button {
   transform: translateY(0);
 }
 
+.scroll-progress {
+  position: fixed;
+  z-index: 31;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #a18bff, #57c8f2, #8fffd0);
+  pointer-events: none;
+}
+
+.back-to-top {
+  position: fixed;
+  z-index: 21;
+  right: max(24px, calc((100vw - 1200px) / 2));
+  bottom: 24px;
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #a18bff, #8fffd0);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 32%);
+  color: #10131d;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgb(0 0 0 / 42%);
+}
+
+.back-to-top:active {
+  transform: scale(0.94);
+}
+
 .site-header {
   position: sticky;
   z-index: 20;
@@ -161,14 +202,33 @@ button {
 }
 
 .nav-link {
+  position: relative;
   color: #b6bbcb;
   font-size: 15px;
   transition: color 180ms ease;
 }
 
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  left: 0;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: var(--highlight);
+  content: "";
+  transition: transform 200ms ease;
+}
+
 .nav-link:hover,
 .nav-link[aria-current="page"] {
   color: var(--highlight);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 .header-contact {
@@ -199,6 +259,17 @@ button {
   border: 1px solid var(--line);
   border-radius: 50%;
   background: transparent;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.menu-toggle:hover {
+  transform: rotate(-6deg);
+  border-color: var(--accent-bright);
+  background: var(--surface);
 }
 
 .main-content {
@@ -338,6 +409,11 @@ button {
 .button-primary:hover,
 .button-secondary:hover {
   transform: translateY(-2px);
+}
+
+.button-primary:active,
+.button-secondary:active {
+  transform: scale(0.97);
 }
 
 .button-secondary {
@@ -1083,6 +1159,15 @@ button {
   box-shadow: 0 22px 50px rgb(0 0 0 / 30%);
 }
 
+.project-card h3 {
+  transition: color 180ms ease;
+}
+
+.project-card:hover h3,
+.project-card:focus-visible h3 {
+  color: var(--highlight);
+}
+
 .project-card-top {
   display: flex;
   align-items: center;
@@ -1138,6 +1223,15 @@ button {
   color: var(--accent-bright);
   font-size: 14px;
   font-weight: 700;
+}
+
+.card-link svg {
+  transition: transform 180ms ease;
+}
+
+.project-card:hover .card-link svg,
+.project-card:focus-visible .card-link svg {
+  transform: translate(3px, -3px);
 }
 
 .experience-list {
@@ -2180,7 +2274,8 @@ button {
     top: 74px;
     right: 20px;
     left: 20px;
-    display: none;
+    display: flex;
+    visibility: hidden;
     align-items: stretch;
     flex-direction: column;
     gap: 0;
@@ -2189,16 +2284,30 @@ button {
     padding: 8px;
     background: var(--surface);
     box-shadow: 0 18px 45px rgb(0 0 0 / 38%);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease,
+      visibility 180ms ease;
   }
 
   .primary-nav[data-open="true"] {
-    display: flex;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
   }
 
   .nav-link {
     border-radius: 9px;
     padding: 15px;
     font-size: 15px;
+  }
+
+  .nav-link::after {
+    display: none;
   }
 
   .nav-link:hover,
@@ -2212,6 +2321,13 @@ button {
 
   .menu-toggle {
     display: inline-flex;
+  }
+
+  .back-to-top {
+    right: 18px;
+    bottom: 18px;
+    width: 46px;
+    height: 46px;
   }
 
   .hero {

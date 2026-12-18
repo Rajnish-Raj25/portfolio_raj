@@ -3,7 +3,7 @@
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const links = [
   { href: "/about", label: "About" },
@@ -15,6 +15,7 @@ const links = [
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   return (
     <header className="site-header">
@@ -35,6 +36,13 @@ export function SiteHeader() {
           aria-label="Main navigation"
           className="primary-nav"
           data-open={menuOpen}
+          id="primary-navigation"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              setMenuOpen(false);
+              menuToggleRef.current?.focus();
+            }
+          }}
         >
           {links.map((link) => (
             <Link
@@ -64,8 +72,10 @@ export function SiteHeader() {
 
         <button
           aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           className="menu-toggle"
+          ref={menuToggleRef}
           onClick={() => setMenuOpen((isOpen) => !isOpen)}
           type="button"
         >
