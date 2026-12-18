@@ -525,3 +525,30 @@ export const getPublishedArticles = cache(async () => {
 
   return { articles: result.value, usedFallback: result.usedFallback };
 });
+
+export const getPublishedArticle = cache(
+  async (slug: string): Promise<PortfolioArticle | null> => {
+    const response = await fetch(
+      getApiUrl(`articles/${encodeURIComponent(slug)}`),
+      {
+        cache: "no-store",
+        signal: AbortSignal.timeout(4000),
+      },
+    );
+
+    if (response.status === 404) {
+      return null;
+    }
+
+    if (!response.ok) {
+      throw new Error(`Portfolio API returned HTTP ${response.status}.`);
+    }
+
+    const value: unknown = await response.json();
+    if (!isPublicArticle(value)) {
+      throw new Error("Portfolio API returned an unexpected article response.");
+    }
+
+    return value;
+  },
+);

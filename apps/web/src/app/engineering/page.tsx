@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ContentSourceNotice } from "@/components/content-source-notice";
 import { PageHeading } from "@/components/page-heading";
 import { Reveal } from "@/components/reveal";
@@ -43,7 +44,11 @@ export default async function EngineeringPage() {
                           { dateStyle: "long", timeZone: "UTC" },
                         )}
                       </time>
-                      <h3>{article.title}</h3>
+                      <h3>
+                        <Link href={`/engineering/${article.slug}`}>
+                          {article.title}
+                        </Link>
+                      </h3>
                       <p>{article.excerpt}</p>
                       <div className="tag-list">
                         {article.tags.map((tag) => (
@@ -52,6 +57,12 @@ export default async function EngineeringPage() {
                           </span>
                         ))}
                       </div>
+                      <Link
+                        className="card-link"
+                        href={`/engineering/${article.slug}`}
+                      >
+                        Read article <span aria-hidden="true">→</span>
+                      </Link>
                     </article>
                   ))}
                 </div>
@@ -62,20 +73,21 @@ export default async function EngineeringPage() {
               <h2 className="detail-section-title" id="engineering-topics-title">
                 Topics I&apos;m exploring
               </h2>
-            <div className="article-grid">
-              {engineeringTopics.map((topic) => (
-                <article className="article-card" key={topic.title}>
-                  <span>{topic.status}</span>
-                  <h2>{topic.title}</h2>
-                  <p>{topic.description}</p>
-                </article>
-              ))}
-            </div>
+              <div className="article-grid">
+                {engineeringTopics.map((topic) => (
+                  <article className="article-card" key={topic.title}>
+                    <span>{topic.status}</span>
+                    <h2>{topic.title}</h2>
+                    <p>{topic.description}</p>
+                  </article>
+                ))}
+              </div>
             </section>
             {articles.length === 0 && !usedFallback ? (
               <p className="project-notice">
-                No articles have been published yet. This page currently shares
-                engineering topics I&apos;m exploring.
+                No published articles yet. Drafts stay private; set an
+                article&apos;s status to &quot;published&quot; in Admin to show it
+                here.
               </p>
             ) : null}
           </Reveal>

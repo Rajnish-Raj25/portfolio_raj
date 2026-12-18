@@ -1633,6 +1633,26 @@ button {
   text-transform: uppercase;
 }
 
+.article-card time {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.article-card h3 {
+  margin: 17px 0 9px;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+}
+
+.article-card h3 a {
+  transition: color 180ms ease;
+}
+
+.article-card h3 a:hover {
+  color: var(--highlight);
+}
+
 .article-card h2 {
   margin: 17px 0 9px;
   font-size: 21px;
@@ -1644,6 +1664,51 @@ button {
   color: var(--muted);
   font-size: 15px;
   line-height: 1.7;
+}
+
+.article-card .card-link {
+  margin-top: 16px;
+}
+
+.article-page-content {
+  padding-top: 0;
+}
+
+.article-detail {
+  max-width: 760px;
+  margin: 32px auto 0;
+}
+
+.article-detail-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.article-detail-meta .tag {
+  color: #c4c9d6;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.article-body {
+  margin-top: 28px;
+  color: #c4c9d6;
+  font-size: 18px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.article-body-paragraph {
+  margin: 0 0 1.5em;
+  white-space: pre-line;
+}
+
+.article-body-paragraph:last-child {
+  margin-bottom: 0;
 }
 
 .contact-grid {
