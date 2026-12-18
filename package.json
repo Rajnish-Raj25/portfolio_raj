@@ -1,0 +1,23 @@
+{
+  "name": "rajnish-raj-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@portfolio/web",
+    "dev:api": "npm run start:dev --workspace=@portfolio/api",
+    "build": "npm run build --workspace=@portfolio/web && npm run build --workspace=@portfolio/api",
+    "lint": "npm run lint --workspace=@portfolio/web",
+    "test": "npm run test --workspace=@portfolio/api",
+    "typecheck": "npm run typecheck --workspace=@portfolio/web && npm run typecheck --workspace=@portfolio/api"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

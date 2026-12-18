@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: rajnish-portfolio-api
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: >-
+      npm ci --include=dev &&
+      npm run build --workspace=@portfolio/api &&
+      npm run db:migrate:prod --workspace=@portfolio/api
+    startCommand: npm run start:prod --workspace=@portfolio/api
+    healthCheckPath: /api/v1/projects
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      - key: DB_LOGGING
+        value: "false"
+      - key: CORS_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
