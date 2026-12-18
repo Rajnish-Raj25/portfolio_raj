@@ -175,66 +175,58 @@ should enforce shared limits at the gateway or with shared storage.
 
 ## Free-tier deployment
 
-The zero-cost setup uses Vercel Hobby for the frontend, a Render Free web
-service for the API, and Neon Free for PostgreSQL. The Render Blueprint is in
-`render.yaml`; `apps/web/vercel.json` places Vercel server functions in
-Singapore. No paid Render database or persistent service disk is provisioned.
+The deployed setup uses Vercel Hobby for the frontend and serverless API, and
+Neon Free for PostgreSQL. These hobby-tier services do not provide production
+uptime or managed-backup guarantees; monitor usage and review the current
+[Vercel Hobby limits](https://vercel.com/docs/plans/hobby) and
+[Neon plan limits](https://neon.com/docs/introduction/plans).
 
-These are hobby-tier services, not a production uptime guarantee. Render Free
-services sleep after 15 minutes without traffic and can take about a minute to
-wake; their filesystem is temporary and they have no Shell access. The API is
-stateless, while portfolio content and contact submissions live in Neon. Neon
-Free currently includes 1 GB of storage, 100 compute-hours and 5 GB of monthly
-egress per project; its database compute scales to zero after inactivity.
-Render also limits free instance hours and build usage. These plans do not
-provide production uptime guarantees or managed backup guarantees; monitor
-usage and avoid paid add-ons. See the current [Render free-plan limits](https://render.com/docs/free),
-[Neon plan limits](https://neon.com/docs/introduction/plans), and [Vercel Hobby
-limits](https://vercel.com/docs/plans/hobby).
+1. Create a Vercel project for the frontend with root directory `apps/web`,
+   framework Next.js, and Node.js 24.
+2. Create a separate Vercel project for the API with root directory `apps/api`,
+   framework **Other**, build command `npm run build`, and Node.js 24. The API
+   uses the Vercel function and rewrite in `apps/api/vercel.json`; keep the
+   `apps/api/public` directory so Vercel's static output directory is present.
+3. In the API project's **Production** environment, configure:
+   - `DATABASE_URL` — the pooled Neon connection string.
+   - `DATABASE_SSL=true` and `DB_LOGGING=false`.
+   - `CORS_ORIGIN` — the frontend's canonical HTTPS origin, without a path or
+     trailing slash.
+   - `JWT_SECRET` — a randomly generated secret with at least 32 characters.
+   - Optional `RESEND_API_KEY`, `CONTACT_NOTIFICATION_EMAIL`, and
+     `RESEND_FROM_EMAIL` values for contact notifications.
+4. In the frontend project's **Production** environment, configure:
+   - `API_BASE_URL` — the API's HTTPS URL ending in `/api/v1`, for example
+     `https://<api-project>.vercel.app/api/v1`.
+   - `NEXT_PUBLIC_API_BASE_URL` — `/api/v1`. Browser requests use the frontend
+     origin and are proxied by the Next.js rewrite, keeping admin cookies
+     same-origin.
+   - `NEXT_PUBLIC_SITE_URL` — the canonical HTTPS frontend origin.
 
-1. Push the repository to a Git provider and create its Vercel project. Set the
-   project root directory to `apps/web` and use the detected Next.js framework
-   and npm workspace lockfile. Note the production domain, but wait to deploy
-   until the API URL and production environment variables are configured.
-2. Create a Neon Free project and database. Choose a nearby region if offered
-   and copy its pooled and direct PostgreSQL connection strings. Keep both URLs
-   private.
-3. Create a Render Blueprint from the repository root using `render.yaml`.
-   Select the free plan and enter the pooled URL for `DATABASE_URL` and direct
-   URL for `DATABASE_URL_UNPOOLED`. The API uses the pooled URL; migrations use
-   the direct URL. Set `CORS_ORIGIN` to the exact Vercel production origin,
-   with no path or trailing slash. The Blueprint generates `JWT_SECRET`;
-   `DATABASE_SSL=true` enables TLS to Neon. The build compiles the API and runs
-   migrations because Render Free does not provide a pre-deploy command.
-4. In Vercel's **Production** environment, configure:
-   - `API_BASE_URL` — the Render service URL ending in `/api/v1`, for example
-     `https://<render-service>.onrender.com/api/v1`.
-   - `NEXT_PUBLIC_API_BASE_URL` — `/api/v1`.
-   - `NEXT_PUBLIC_SITE_URL` — the canonical HTTPS origin, for example
-     `https://<your-production-domain>`.
-
-   The Vercel rewrite proxies browser API requests through the portfolio
-   origin. This keeps the HTTP-only admin cookie same-origin even though the
-   API runs on Render. Server-rendered public content uses `API_BASE_URL`
-   directly. The API trusts one Render proxy hop in production so its
-   per-client rate limits see the real client address.
-5. Deploy the Render API. On your local machine, temporarily set the pooled and
-   direct Neon URLs, `DATABASE_SSL=true`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in
-   the ignored root `.env` file. Run the following once to seed content and
-   provision the admin account:
+   Server-rendered portfolio content uses `API_BASE_URL` directly. Keep
+   `CORS_ORIGIN` set to the same frontend origin.
+5. Apply the schema and seed portfolio content. For one-off database commands,
+   temporarily set `DATABASE_URL` to the pooled Neon URL,
+   `DATABASE_URL_UNPOOLED` to the direct URL, and `DATABASE_SSL=true` in the
+   ignored root `.env` file. Run:
 
    ```sh
+   npm run db:migrate --workspace=@portfolio/api
    npm run db:seed --workspace=@portfolio/api
+   ```
+
+   To enable the protected admin dashboard, add a strong `ADMIN_EMAIL` and
+   `ADMIN_PASSWORD` to `.env` and run:
+
+   ```sh
    npm run admin:create --workspace=@portfolio/api
    ```
 
-   Then remove the production database URLs and admin credentials from `.env`,
-   restoring your local development values. Never commit `.env`. Add optional
-   `RESEND_API_KEY`, `CONTACT_NOTIFICATION_EMAIL`, and `RESEND_FROM_EMAIL`
-   values to Render only if notifications are needed; contact persistence
-   works without them.
-6. Deploy the Vercel frontend and verify the public pages, sitemap, contact
-   form, and admin login.
+   Restore local values and remove production credentials from `.env` afterward.
+   Never commit `.env`. Contact submissions are persisted even when Resend is
+   not configured.
+6. Deploy both Vercel projects and verify the public pages, sitemap, API-backed
+   project list, contact flow, and admin authentication.
 
 Production API settings are intentionally not committed as secrets. Vercel
 Preview deployments do not receive production API configuration by default;
