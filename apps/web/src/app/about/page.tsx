@@ -89,9 +89,11 @@ export default async function AboutPage() {
                   <h3 id="education-title">
                     B.Tech · Electronics and Communications Engineering
                   </h3>
-                  <p>LNCT Bhopal</p>
+                  {/* <p>LNCT Bhopal</p> */}
                 </div>
-                <span>August 2017 — July 2021</span>
+                {/* <span>August 2017 — July 2021</span> */}
+                <span>LNCT Bhopal</span>
+
               </div>
             </section>
           </Reveal>
